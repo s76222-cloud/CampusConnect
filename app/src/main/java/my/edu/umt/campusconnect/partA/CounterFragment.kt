@@ -1,0 +1,19 @@
+package my.edu.umt.campusconnect.partA
+
+import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
+import my.edu.umt.campusconnect.R
+
+class CounterFragment : Fragment(R.layout.fragment_counter) {
+
+    private val shared: SharedViewModel by activityViewModels() // owner = the Activity
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        view.findViewById<Button>(R.id.btnPlus).setOnClickListener {
+            shared.increment()
+        }
+    }
+}
